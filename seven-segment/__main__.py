@@ -94,9 +94,88 @@ def main():
             while True:
                 sleep(1.0)
 
+        
         elif args.mode == 'stopwatch':
-            # ADD YOUR CODE HERE (then remove 'pass')
-            pass
+
+            print("Running 'stopwatch' mode ...")
+
+            # States: 0 = ready, 1 = running, 2 = stopped
+            state = 0
+
+            start_time = 0
+            elapsed_time = 0
+
+            led = False
+            last_led_blink = monotonic()
+
+            # Track button press and release
+            button_down = False
+
+            while True:
+                current_time = monotonic()
+                button_pressed = get_button_pressed()
+
+                # Detect a complete button press and release
+                button_event = False
+
+                if button_pressed:
+                    button_down = True
+                elif button_down:
+                    button_down = False
+                    button_event = True
+
+                # STATE A: Ready
+                if state == 0:
+                    digits = "0000"
+                    decimal = [False, False, True, False]
+
+                    set_led(False)
+
+                    if button_event:
+                        state = 1
+                        start_time = current_time
+                        led = False
+                        last_led_blink = current_time
+
+                # STATE B: Running
+                elif state == 1:
+                    elapsed_time = current_time - start_time
+
+                    # Convert elapsed time to tenths of a second
+                    tenths = min(9999, int(elapsed_time * 10))
+
+                    digits = f"{tenths // 10:03d}{tenths % 10}"
+                    decimal = [False, False, True, False]
+
+                    # Blink LED every half second
+                    if current_time - last_led_blink >= 0.5:
+                        led = not led
+                        set_led(led)
+                        last_led_blink = current_time
+
+                    if button_event:
+                        state = 2
+                        set_led(True)
+
+                # STATE C: Stopped
+                else:
+                    tenths = min(9999, int(elapsed_time * 10))
+
+                    digits = f"{tenths // 10:03d}{tenths % 10}"
+                    decimal = [False, False, True, False]
+
+                    set_led(True)
+
+                    if button_event:
+                        state = 0
+                        elapsed_time = 0
+                        set_led(False)
+
+                activate_displays(
+                    digits,
+                    decimal_point=decimal
+                )
+
         
         elif args.mode == 'timer':
 
