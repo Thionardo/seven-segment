@@ -73,9 +73,6 @@ def main():
         # Initialize GPIO pins
         init_display(channels_set)
 
-        # ==========================================
-        # CLOCK MODE
-        # ==========================================
 
         if args.mode == 'clock':
 
@@ -114,9 +111,6 @@ def main():
             while True:
                 sleep(1.0)
 
-        # ==========================================
-        # STOPWATCH MODE
-        # ==========================================
 
         elif args.mode == 'stopwatch':
 
@@ -157,10 +151,7 @@ def main():
                     button_was_pressed = False
                     button_event = True
 
-                # ----------------------------------
-                # STATE A: READY
-                # Display 000.0, LED off
-                # ----------------------------------
+      
 
                 if state == 0:
 
@@ -175,11 +166,6 @@ def main():
                         led = False
                         set_led(False)
                         last_led_blink = current_time
-
-                # ----------------------------------
-                # STATE B: RUNNING
-                # Count up, LED blinking
-                # ----------------------------------
 
                 elif state == 1:
 
@@ -206,10 +192,6 @@ def main():
 
                             last_led_blink = current_time
 
-                # ----------------------------------
-                # STATE C: STOPPED
-                # Frozen time, LED on
-                # ----------------------------------
 
                 elif state == 2:
 
@@ -223,9 +205,6 @@ def main():
                         led = False
                         set_led(False)
 
-                # ----------------------------------
-                # UPDATE DISPLAY
-                # ----------------------------------
 
                 if state == 0:
                     tenths = 0
@@ -244,9 +223,6 @@ def main():
                     decimal_point=decimal
                 )
 
-        # ==========================================
-        # TIMER MODE
-        # ==========================================
 
         elif args.mode == 'timer':
 
@@ -329,9 +305,6 @@ def main():
                     set_colon=colon
                 )
 
-        # ==========================================
-        # FREEFORM MODE
-        # ==========================================
 
         else:
 
