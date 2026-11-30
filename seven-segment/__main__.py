@@ -97,9 +97,6 @@ def main():
         elif args.mode == 'stopwatch':
             # ADD YOUR CODE HERE (then remove 'pass')
             pass
-
-        elif args.mode == 'timer':
-            # ADD YOUR CODE HERE (then remove 'pass')
             
         elif args.mode == 'timer':
 
